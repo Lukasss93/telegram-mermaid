@@ -1,6 +1,35 @@
-version: '3.8'
-
 services:
+    app:
+        container_name: telegram-mermaid-app
+        build:
+            context: .
+            dockerfile: ./.docker/Dockerfile
+        ports:
+            - "5173:5173"
+        depends_on:
+            - db
+        volumes:
+            - ./:/var/www/html
+            - ./.docker/docker-php-ext-xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+            - ./.docker/php.ini:/usr/local/etc/php/php.ini
+            - /home/$USER/.cache/JetBrains/PhpStorm2026.3/coverage:/opt/phpstorm-coverage
+        networks:
+            - telegram-mermaid-network
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+    nginx:
+        container_name: telegram-mermaid-nginx
+        image: nginx:alpine
+        ports:
+            - "80:80"
+        depends_on:
+            - app
+        volumes:
+            - ./:/var/www/html
+            - ./.docker/nginx.conf:/etc/nginx/nginx.conf
+            - ./.docker/default.conf:/etc/nginx/conf.d/default.conf
+        networks:
+            - telegram-mermaid-network
     db:
         container_name: telegram-mermaid-db
         image: mariadb
@@ -15,22 +44,6 @@ services:
             - "3306:3306"
         networks:
             - telegram-mermaid-network
-
-    app:
-        container_name: telegram-mermaid-app
-        build: ./.docker
-        ports:
-            - "80:80"
-        depends_on:
-            - db
-        volumes:
-            - ./:/var/www/html
-            - ./.docker/000-default.conf:/etc/apache2/sites-available/000-default.conf
-            - ./.docker/docker-php-ext-xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
-        networks:
-            - telegram-mermaid-network
-        extra_hosts:
-            - "host.docker.internal:host-gateway"
 
 volumes:
     db-volume:
