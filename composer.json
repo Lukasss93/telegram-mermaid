@@ -8,6 +8,8 @@
         "php": "^8.6",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
+        "lorisleiva/laravel-actions": "^2.13",
+        "lukasss93/merman-php": "^0.1.1",
         "nutgram/laravel": "^2.0",
         "predis/predis": "^3.8"
     },
@@ -36,7 +38,9 @@
             "@php artisan package:discover --ansi"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
+            "merman-install --quiet",
+            "@php artisan boost:update --ansi"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""

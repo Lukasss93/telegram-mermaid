@@ -2,15 +2,15 @@
 
 namespace App\Telegram\Handlers;
 
+use App\Actions\DrawDiagram;
 use App\Exceptions\EmptyTextException;
 use App\Exceptions\TooLongTextException;
-use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use SergiX44\Nutgram\Nutgram;
 use SergiX44\Nutgram\Telegram\Types\Inline\InlineQueryResultPhoto;
 use SergiX44\Nutgram\Telegram\Types\Inline\InlineQueryResultsButton;
+use Throwable;
 
 class InlineQueryHandler
 {
@@ -31,28 +31,13 @@ class InlineQueryHandler
                 ));
             }
 
-            //generate image and get response
-            $response = Http::baseUrl(config('mermaid.baseurl'))
-                ->withBody($text, 'text/plain')
-                ->post('render.jpg')
-                ->throw()
-                ->toPsrResponse();
-
-            //get headers
-            $hash = $response->getHeader('X-Hash')[0];
-            $width = (int)$response->getHeader('X-Width')[0];
-            $height = (int)$response->getHeader('X-Height')[0];
-
-            //build cached image url
-            $url = sprintf("%scached/%s", config('mermaid.baseurl'), $hash);
+            $diagram = DrawDiagram::run($text);
 
             //build result photo
             $resultPhoto = new InlineQueryResultPhoto(
-                id: md5($text),
-                photo_url: $url,
-                thumbnail_url: $url,
-                photo_width: $width,
-                photo_height: $height,
+                id: $diagram->hash,
+                photo_url: $diagram->toUrl(),
+                thumbnail_url: $diagram->toUrl(),
             );
 
             //send message by file_id
@@ -65,18 +50,6 @@ class InlineQueryHandler
                 ),
             );
 
-        } catch (RequestException $e) {
-            $message = $e->response->body();
-            Cache::set("$chat_id-inline_error", $message);
-
-            $bot->answerInlineQuery(
-                results: [],
-                cache_time: config('mermaid.inline.cache_time'),
-                button: new InlineQueryResultsButton(
-                    text: 'Invalid text. Click here for more info.',
-                    start_parameter: 'INVALID_TEXT',
-                ),
-            );
         } catch (EmptyTextException|TooLongTextException) {
             $bot->answerInlineQuery(
                 results: [],
@@ -85,6 +58,17 @@ class InlineQueryHandler
                     text: sprintf("Max %s chars. Use the PM to ignore limit.", config('mermaid.inline.max_chars')),
                     start_parameter: 'MAX_TEXT',
                 )
+            );
+        } catch (Throwable $e) {
+            Cache::set("$chat_id-inline_error", $e->getMessage());
+
+            $bot->answerInlineQuery(
+                results: [],
+                cache_time: config('mermaid.inline.cache_time'),
+                button: new InlineQueryResultsButton(
+                    text: 'Invalid text. Click here for more info.',
+                    start_parameter: 'INVALID_TEXT',
+                ),
             );
         }
     }

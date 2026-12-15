@@ -6,10 +6,14 @@
     "guidelines": true,
     "mcp": true,
     "nightwatch": false,
+    "packages": [
+        "lorisleiva/laravel-actions"
+    ],
     "sail": false,
     "skills": [
         "infer-conventions",
         "laravel-best-practices",
-        "testing-best-practices"
+        "testing-best-practices",
+        "laravel-actions"
     ]
 }
