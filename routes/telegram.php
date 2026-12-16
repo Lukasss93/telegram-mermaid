@@ -48,6 +48,7 @@ $bot->onInlineQuery([InlineQueryHandler::class, 'onInlineQuery']);
 $bot->onChosenInlineResult([InlineQueryHandler::class, 'onChosenInlineResult']);
 $bot->onCommand('start INVALID_TEXT', [InlineQueryHandler::class, 'onInvalidInlineText']);
 $bot->onCommand('start MAX_TEXT', StartCommand::class);
+$bot->onCallbackQueryData('source:{hash}', [InlineQueryHandler::class, 'onSource']);
 
 /*
 |--------------------------------------------------------------------------

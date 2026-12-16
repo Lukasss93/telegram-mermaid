@@ -10,7 +10,5 @@ class ExceptionHandler
     public function __invoke(Nutgram $bot, Throwable $e): void
     {
         report($e);
-
-        sendExceptionViaTelegram($e);
     }
 }

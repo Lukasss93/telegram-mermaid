@@ -101,17 +101,3 @@ function stats(string $action, ?string $category = null, ?array $value = null, ?
         'chat_id' => $chat_id ?? app(Nutgram::class)->userId(),
     ]);
 }
-
-function sendExceptionViaTelegram(Throwable $e): void
-{
-    $bot = app(Nutgram::class);
-    $bot->sendMessage(
-        text: message('exception', [
-            'name' => last(explode('\\', $e::class)),
-            'message' => $e->getMessage(),
-            'line' => $e->getLine(),
-            'file' => str_replace(base_path(), '', $e->getFile()),
-        ]),
-        chat_id: config('owner.id'),
-    );
-}

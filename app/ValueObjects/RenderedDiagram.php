@@ -7,7 +7,7 @@ use Illuminate\Image\Image;
 
 readonly class RenderedDiagram
 {
-    public function __construct(public string $hash, public string $bytes)
+    public function __construct(public string $hash, public string $text, public string $bytes)
     {
     }
 

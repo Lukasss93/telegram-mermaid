@@ -26,7 +26,7 @@ class DrawDiagram
                     options: Options::make()->scale(3)->background('white')
                 );
 
-                return new RenderedDiagram($hash, $bytes);
+                return new RenderedDiagram($hash, $text, $bytes);
             }
         );
     }
