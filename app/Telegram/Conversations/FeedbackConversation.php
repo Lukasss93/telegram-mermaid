@@ -75,7 +75,7 @@ class FeedbackConversation extends Conversation
                 'user_id' => $bot->userId(),
                 'message' => $this->feedback,
             ]),
-            chat_id: config('owner.id'),
+            chat_id: config('bot.owner.id'),
         );
 
         $this->success = true;

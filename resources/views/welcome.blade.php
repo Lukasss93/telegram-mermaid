@@ -66,7 +66,7 @@
                                                     class="ml-1 underline">
                                             {{ '@'.config('bot.username') }}
                                         </a></p>
-                                    <p>Version: v{{ config('app.version') }}</p>
+                                    <p>Version: v{{ config('bot.version') }}</p>
                                 </div>
                             </div>
                         </div>

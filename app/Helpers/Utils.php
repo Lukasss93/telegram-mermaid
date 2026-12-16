@@ -56,7 +56,7 @@ function dt($message): void
     $bot = app(Nutgram::class);
     $bot->sendMessage(
         text: "<b>Debug:</b>\n<pre>$message</pre>",
-        chat_id: config('owner.id'),
+        chat_id: config('bot.owner.id'),
         parse_mode: ParseMode::HTML,
     );
 }

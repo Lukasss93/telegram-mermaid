@@ -1,7 +1,7 @@
 <b>🤖 Bot</b><br>
 <b>Name:</b> {{config('app.name')}}<br>
 <b>Username:</b> {{'@'.config('bot.username')}}<br>
-<b>Version:</b> {{config('app.version')}}<br>
+<b>Version:</b> {{config('bot.version')}}<br>
 
 @if(config('bot.source'))
 <b>Source code</b>: <a href="{{config('bot.source')}}">Open url</a><br>
@@ -14,5 +14,5 @@
 <br>
 
 <b>👤 Owner</b><br>
-<b>Channel:</b> {{config('owner.channel')}}<br>
-<b>Support:</b> {{config('owner.support')}}<br>
+<b>Channel:</b> {{config('bot.owner.channel')}}<br>
+<b>Support:</b> {{config('bot.owner.support')}}<br>

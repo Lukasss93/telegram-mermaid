@@ -14,7 +14,7 @@ class CheckMaintenance
 
         if (app()->isDownForMaintenance()) {
 
-            if ($chat->chat_id === config('owner.id')) {
+            if ($chat->chat_id === config('bot.owner.id')) {
                 $bot->sendMessage(
                     text: '<b>⚠ MAINTENANCE MODE ENABLED ⚠</b>',
                     parse_mode: ParseMode::HTML,
