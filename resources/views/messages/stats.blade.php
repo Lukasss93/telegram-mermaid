@@ -1,11 +1,11 @@
-<b>📊 Statistics</b><br>
+<b>📊 @lang('stats.title')</b><br>
 <br>
-<b>🆕 Diagrams sent today:</b> {{$diagramsToday}}<br>
-<b>🖼 Total diagrams sent:</b> {{$diagramsTotal}}<br>
+<b>🆕 @lang('stats.diagrams_today')</b> {{$diagramsToday}}<br>
+<b>🖼 @lang('stats.diagrams_total')</b> {{$diagramsTotal}}<br>
 <br>
-<b>🆕 New users today:</b> {{$usersNewToday}}<br>
-<b>✳️ Active users today:</b> {{$usersActiveToday}}<br>
+<b>🆕 @lang('stats.users_new_today')</b> {{$usersNewToday}}<br>
+<b>✳️ @lang('stats.users_active_today')</b> {{$usersActiveToday}}<br>
 <br>
-<b>👥 Total users:</b> {{$usersTotal}}<br>
+<b>👥 @lang('stats.users_total')</b> {{$usersTotal}}<br>
 <br>
-<i>Last update:</i> {{$lastUpdate}}
+<i>@lang('stats.last_update')</i> {{$lastUpdate}}

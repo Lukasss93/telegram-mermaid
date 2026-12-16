@@ -26,7 +26,7 @@ class FeedbackConversation extends Conversation
         $message = $bot->sendMessage(
             text: message('feedback.ask'),
             reply_markup: new InlineKeyboardMarkup()
-                ->addRow(new InlineKeyboardButton(text: 'Cancel', callback_data: 'feedback.cancel')),
+                ->addRow(new InlineKeyboardButton(text: trans('common.cancel'), callback_data: 'feedback.cancel')),
         );
 
         $this->chat_id = $message->chat->id;

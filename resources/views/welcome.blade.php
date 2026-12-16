@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.name') }} | Telegram Bot</title>
+        <title>{{ __('welcome.title', ['name' => config('app.name')]) }}</title>
 
         <!-- Fonts -->
         <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -40,13 +40,13 @@
                             <div class="flex items-center">
                                 <div class="ml-4 text-lg leading-7 font-semibold text-gray-900 dark:text-white">
                                     <i class="fas fa-info-circle text-gray-500" style="width: 26px;"></i>
-                                    Description
+                                    {{ __('welcome.description') }}
                                 </div>
                             </div>
 
                             <div class="ml-12">
                                 <div class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
-                                    Create diagrams and visualizations using text and code. Powered by mermaid.js.
+                                    {{ __('welcome.description_text') }}
                                 </div>
                             </div>
                         </div>
@@ -55,18 +55,18 @@
                             <div class="flex items-center">
                                 <div class="ml-4 text-lg leading-7 font-semibold text-gray-900 dark:text-white">
                                     <i class="fas fa-code text-gray-500" style="width: 26px;"></i>
-                                    Version
+                                    {{ __('welcome.version') }}
                                 </div>
                             </div>
 
                             <div class="ml-12">
                                 <div class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
-                                    <p>Name: {{ config('app.name') }}</p>
-                                    <p>Username: <a href="https://t.me/{{ config('bot.username') }}"
+                                    <p>{{ __('welcome.name', ['name' => config('app.name')]) }}</p>
+                                    <p>{{ __('welcome.username') }} <a href="https://t.me/{{ config('bot.username') }}"
                                                     class="ml-1 underline">
                                             {{ '@'.config('bot.username') }}
                                         </a></p>
-                                    <p>Version: v{{ config('bot.version') }}</p>
+                                    <p>{{ __('welcome.version_value', ['version' => config('bot.version')]) }}</p>
                                 </div>
                             </div>
                         </div>

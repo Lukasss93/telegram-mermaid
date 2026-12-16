@@ -1,1 +1,1 @@
-Invalid content. Please send only text.
+@lang('feedback.wrong')

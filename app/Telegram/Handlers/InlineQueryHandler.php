@@ -29,14 +29,13 @@ class InlineQueryHandler
 
         try {
             if ($text->isEmpty()) {
-                throw new EmptyTextException('The text cannot be empty.');
+                throw new EmptyTextException(trans('diagram.empty_text'));
             }
 
             if (mb_strlen($text) > config('mermaid.inline.max_chars')) {
-                throw new TooLongTextException(sprintf(
-                    "The text cannot be longer than %s characters.",
-                    config('mermaid.inline.max_chars')
-                ));
+                throw new TooLongTextException(trans('diagram.too_long_text', [
+                    'max' => config('mermaid.inline.max_chars'),
+                ]));
             }
 
             $diagram = DrawDiagram::run($text);
@@ -47,7 +46,7 @@ class InlineQueryHandler
                 photo_url: $diagram->toUrl(),
                 thumbnail_url: $diagram->toUrl(),
                 reply_markup: new InlineKeyboardMarkup()
-                    ->addRow(new InlineKeyboardButton('Source', callback_data: 'source:'.$diagram->hash)),
+                    ->addRow(new InlineKeyboardButton(trans('diagram.source'), callback_data: 'source:'.$diagram->hash)),
             );
 
             //send message by file_id
@@ -55,7 +54,7 @@ class InlineQueryHandler
                 results: [$resultPhoto],
                 cache_time: config('mermaid.inline.cache_time'),
                 button: new InlineQueryResultsButton(
-                    text: sprintf("Max %s chars. Use the PM to ignore limit.", config('mermaid.inline.max_chars')),
+                    text: trans('diagram.inline_limit', ['max' => config('mermaid.inline.max_chars')]),
                     start_parameter: 'MAX_TEXT',
                 ),
             );
@@ -65,7 +64,7 @@ class InlineQueryHandler
                 results: [],
                 cache_time: config('mermaid.inline.cache_time'),
                 button: new InlineQueryResultsButton(
-                    text: sprintf("Max %s chars. Use the PM to ignore limit.", config('mermaid.inline.max_chars')),
+                    text: trans('diagram.inline_limit', ['max' => config('mermaid.inline.max_chars')]),
                     start_parameter: 'MAX_TEXT',
                 )
             );
@@ -76,7 +75,7 @@ class InlineQueryHandler
                 results: [],
                 cache_time: config('mermaid.inline.cache_time'),
                 button: new InlineQueryResultsButton(
-                    text: 'Invalid text. Click here for more info.',
+                    text: trans('diagram.invalid_text'),
                     start_parameter: 'INVALID_TEXT',
                 ),
             );
@@ -99,7 +98,7 @@ class InlineQueryHandler
         $diagram = DrawDiagram::fromHash($hash);
 
         if ($diagram === null) {
-            $bot->answerCallbackQuery(text: 'Source unavailable. Diagram sources are only kept for 1 hour after creation.');
+            $bot->answerCallbackQuery(text: trans('diagram.source_unavailable'));
 
             return;
         }
@@ -109,6 +108,6 @@ class InlineQueryHandler
             chat_id: $bot->userId(),
         );
 
-        $bot->answerCallbackQuery(text: 'Source sent to your private chat with the bot.');
+        $bot->answerCallbackQuery(text: trans('diagram.source_sent'));
     }
 }

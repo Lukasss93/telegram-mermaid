@@ -14,7 +14,7 @@ class CancelCommand
             $bot->endConversation();
 
             $bot->sendMessage(
-                text: 'Removing keyboard...',
+                text: trans('common.removing_keyboard'),
                 reply_markup: new ReplyKeyboardRemove(true),
             )?->delete();
 

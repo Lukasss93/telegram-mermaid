@@ -16,7 +16,7 @@ class CheckMaintenance
 
             if ($chat->chat_id === config('bot.owner.id')) {
                 $bot->sendMessage(
-                    text: '<b>⚠ MAINTENANCE MODE ENABLED ⚠</b>',
+                    text: '<b>⚠ '.trans('maintenance.owner_notice').' ⚠</b>',
                     parse_mode: ParseMode::HTML,
                 );
                 $next($bot);
@@ -26,7 +26,7 @@ class CheckMaintenance
 
             if ($bot->isCallbackQuery()) {
                 $bot->answerCallbackQuery(
-                    text: 'Bot currently in maintenance mode.',
+                    text: trans('maintenance.active'),
                     show_alert: true,
                 );
 
