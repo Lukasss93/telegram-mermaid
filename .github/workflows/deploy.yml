@@ -24,6 +24,7 @@ jobs:
             wget -q https://getcomposer.org/composer-stable.phar -O composer.phar
             php8.6 composer.phar install --no-dev --optimize-autoloader --no-ansi --no-interaction --no-progress
             php8.6 artisan migrate --force --step
+            php8.6 artisan larex:export --no-interaction
             php8.6 artisan optimize
             php8.6 artisan nutgram:register-commands
             php8.6 artisan up

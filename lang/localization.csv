@@ -1,0 +1,68 @@
+group,key,en
+about,bot,Bot
+about,name,Name:
+about,username,Username:
+about,version,Version:
+about,source_code,Source code:
+about,changelog,Changelog:
+about,owner,Owner
+about,channel,Channel:
+about,support,Support:
+commands,start,Welcome message
+commands,help,Help message
+commands,about,About the bot
+commands,privacy,Privacy Policy
+commands,stats,Show bot statistics
+commands,donate,Make a donation
+commands,feedback,Send a feedback about the bot
+commands,cancel,Close a conversation or a keyboard
+common,open_url,Open url
+common,cancel,Cancel
+common,removing_keyboard,Removing keyboard...
+diagram,empty_text,The text cannot be empty.
+diagram,too_long_text,The text cannot be longer than :max characters.
+diagram,inline_limit,Max :max chars. Use the PM to ignore limit.
+diagram,invalid_text,Invalid text. Click here for more info.
+diagram,source,Source
+diagram,source_unavailable,Source unavailable. Diagram sources are only kept for 1 hour after creation.
+diagram,source_sent,Source sent to your private chat with the bot.
+donate,donation,Donation
+donate,support_by_donating,Support this bot by donating
+donate,select_amount,Enter the number of Telegram Stars you would like to donate:
+donate,consider_donation,"If you want to support my work, please consider making a donation."
+donate,appreciated,That'll be very much appreciated 😊
+donate,terms,Terms and conditions for donation payments
+donate,thanks,Thank you for your donation!
+donate,with,Donate with :service
+donate,invalid,Please enter a number greater than 0.
+feedback,ask,Please enter a feedback about the bot:
+feedback,cancelled,Feedback cancelled.
+feedback,thanks,Thank you for your feedback!
+feedback,wrong,Invalid content. Please send only text.
+feedback,received,New feedback!
+feedback,from,From:
+feedback,message,Message:
+maintenance,active,Bot currently in maintenance mode.
+maintenance,back_soon,It will be back soon!
+maintenance,owner_notice,MAINTENANCE MODE ENABLED
+privacy,title,Privacy Policy
+privacy,read,Read the privacy policy clicking the button below.
+privacy,button,Privacy Policy
+start,intro,Hi! Send me your Mermaid syntax and I will generate the diagram for you!
+start,group,"If you add me to a group, don't forget to have the message start with the tag "":tag""."
+start,inline,"You can also use me in Inline mode but be careful, you will be limited to :max characters!"
+start,more_info,"For more info on how to generate the diagrams, take a look here:"
+stats,title,Statistics
+stats,diagrams_today,Diagrams sent today:
+stats,diagrams_total,Total diagrams sent:
+stats,users_new_today,New users today:
+stats,users_active_today,Active users today:
+stats,users_total,Total users:
+stats,last_update,Last update:
+welcome,title,:name | Telegram Bot
+welcome,description,Description
+welcome,description_text,Create diagrams and visualizations using text and code. Powered by mermaid.js.
+welcome,version,Version
+welcome,name,Name: :name
+welcome,username,Username:
+welcome,version_value,Version: v:version

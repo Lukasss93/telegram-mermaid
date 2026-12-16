@@ -36,3 +36,7 @@ composer.phar
 
 # PROJECT
 .assets/flow/*.bak*
+
+# LOCALIZATION (generated from lang/localization.csv by larex:export)
+/lang/*/
+/lang/*.php
