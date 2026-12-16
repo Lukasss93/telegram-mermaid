@@ -21,9 +21,12 @@ class DrawDiagram
             key: sprintf('diagram:%s', $hash),
             ttl: minutes(60),
             callback: function () use ($hash, $text) {
-                $bytes = new Merman(systemFonts: false)->renderPng(
+                $bytes = new Merman()->renderPng(
                     source: $text,
-                    options: Options::make()->scale(3)->background('white')
+                    options: Options::make()
+                        ->scale(5)
+                        ->mermaidTheme('default')
+                        //->theme('blueprint')
                 );
 
                 return new RenderedDiagram($hash, $text, $bytes);
