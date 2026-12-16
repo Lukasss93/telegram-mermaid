@@ -3,6 +3,7 @@
 
 use App\Telegram\Commands\AboutCommand;
 use App\Telegram\Commands\CancelCommand;
+use App\Telegram\Commands\DonateCommand;
 use App\Telegram\Commands\PrivacyCommand;
 use App\Telegram\Commands\StartCommand;
 use App\Telegram\Commands\StatsCommand;
@@ -13,6 +14,7 @@ use App\Telegram\Handlers\MessageTextHandler;
 use App\Telegram\Handlers\UpdateChatStatusHandler;
 use App\Telegram\Middleware\CheckMaintenance;
 use App\Telegram\Middleware\CollectChat;
+use SergiX44\Nutgram\Nutgram;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,6 +36,16 @@ $bot->onCommand('help', StartCommand::class)->description('Help message');
 $bot->onCommand('about', AboutCommand::class)->description('About the bot');
 $bot->onCommand('privacy', PrivacyCommand::class)->description('Privacy Policy');
 $bot->onCommand('stats', StatsCommand::class)->description('Show bot statistics');
+
+$bot->group(function (Nutgram $bot) {
+    $bot->onCommand('donate', DonateCommand::class)->description('Make a donation');
+    $bot->onCommand('terms', [DonateCommand::class, 'terms']);
+    $bot->onCommand('paysupport', [DonateCommand::class, 'support']);
+    $bot->onCommand('support', [DonateCommand::class, 'support']);
+    $bot->onPreCheckoutQuery([DonateCommand::class, 'preCheckout']);
+    $bot->onSuccessfulPayment([DonateCommand::class, 'successful']);
+})->unless(config('donation.enabled'));
+
 $bot->onCommand('feedback', FeedbackConversation::class)->description('Send a feedback about the bot');
 $bot->onCommand('cancel', CancelCommand::class)->description('Close a conversation or a keyboard');
 
