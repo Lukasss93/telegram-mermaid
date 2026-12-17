@@ -2,53 +2,34 @@
 
 namespace App\Models;
 
-use Eloquent;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use SergiX44\Nutgram\Telegram\Types\User\User;
 
-/**
- * App\Models\Chat
- *
- * @property int $chat_id
- * @property string $type
- * @property string $first_name
- * @property string|null $last_name
- * @property string|null $username
- * @property string|null $language_code
- * @property Carbon|null $started_at
- * @property Carbon|null $blocked_at
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @method static Builder|Chat newModelQuery()
- * @method static Builder|Chat newQuery()
- * @method static Builder|Chat query()
- * @method static Builder|Chat whereBlockedAt($value)
- * @method static Builder|Chat whereChatId($value)
- * @method static Builder|Chat whereCreatedAt($value)
- * @method static Builder|Chat whereFirstName($value)
- * @method static Builder|Chat whereLanguageCode($value)
- * @method static Builder|Chat whereLastName($value)
- * @method static Builder|Chat whereStartedAt($value)
- * @method static Builder|Chat whereType($value)
- * @method static Builder|Chat whereUpdatedAt($value)
- * @method static Builder|Chat whereUsername($value)
- * @mixin Eloquent
- */
+#[Table(key: 'chat_id', incrementing: false)]
+#[Unguarded]
 class Chat extends Model
 {
-    protected $primaryKey = 'chat_id';
-    protected $keyType = 'string';
-    public $incrementing = false;
-    protected static $unguarded = true;
-
     protected function casts(): array
     {
         return [
             'started_at' => 'datetime',
             'blocked_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::created(function (Chat $chat) {
+            $chat->settings()->create();
+        });
+    }
+
+    public function settings(): HasOne
+    {
+        return $this->hasOne(Setting::class, 'chat_id', 'chat_id');
     }
 
     public static function findFromUser(?User $user): ?Chat
