@@ -10,14 +10,8 @@ use Illuminate\Support\Str;
 use SergiX44\Nutgram\Nutgram;
 use SergiX44\Nutgram\Telegram\Types\Inline\InlineQueryResultPhoto;
 use SergiX44\Nutgram\Telegram\Types\Inline\InlineQueryResultsButton;
-use SergiX44\Nutgram\Telegram\Types\Input\InputMediaPhoto;
 use SergiX44\Nutgram\Telegram\Types\Keyboard\InlineKeyboardButton;
 use SergiX44\Nutgram\Telegram\Types\Keyboard\InlineKeyboardMarkup;
-use SergiX44\Nutgram\Telegram\Types\RichMessage\InputRichBlock\InputRichBlockDetails;
-use SergiX44\Nutgram\Telegram\Types\RichMessage\InputRichBlock\InputRichBlockParagraph;
-use SergiX44\Nutgram\Telegram\Types\RichMessage\InputRichBlock\InputRichBlockPhoto;
-use SergiX44\Nutgram\Telegram\Types\RichMessage\InputRichMessage;
-use SergiX44\Nutgram\Telegram\Types\RichMessage\InputRichMessageContent;
 use Throwable;
 
 class InlineQueryHandler
@@ -46,7 +40,10 @@ class InlineQueryHandler
                 photo_url: $diagram->toUrl(),
                 thumbnail_url: $diagram->toUrl(),
                 reply_markup: new InlineKeyboardMarkup()
-                    ->addRow(new InlineKeyboardButton(trans('diagram.source'), callback_data: 'source:'.$diagram->hash)),
+                    ->addRow(new InlineKeyboardButton(
+                        text: trans('diagram.source'),
+                        callback_data: 'source:'.$diagram->hash),
+                    ),
             );
 
             //send message by file_id
