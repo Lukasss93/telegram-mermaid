@@ -12,7 +12,8 @@
         "lukasss93/laravel-larex": "^4.7",
         "lukasss93/merman-php": "^0.1.1",
         "nutgram/laravel": "^2.0",
-        "predis/predis": "^3.8"
+        "predis/predis": "^3.8",
+        "sentry/sentry-laravel": "^4.32"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",

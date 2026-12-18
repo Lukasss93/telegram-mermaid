@@ -15,4 +15,6 @@ Artisan::command('inspire', function () {
 |--------------------------------------------------------------------------
 */
 
-Schedule::command(UpdateBotStatsCommand::class)->everyFiveMinutes();
+Schedule::command(UpdateBotStatsCommand::class)
+    ->everyFiveMinutes()
+    ->sentryMonitor();
