@@ -51,6 +51,8 @@ class CollectChat
             return $chat;
         });
 
+        $chat->load('settings');
+
         $bot->set(Chat::class, $chat);
 
         $next($bot);

@@ -655,16 +655,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "8.8.0",
+            "version": "8.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "e36dbec8b6ba03509000a76fbc4752a6a06feb19"
+                "reference": "fbc5dc33a2e3acbac915b72caa9a61340c4103e4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/e36dbec8b6ba03509000a76fbc4752a6a06feb19",
-                "reference": "e36dbec8b6ba03509000a76fbc4752a6a06feb19",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fbc5dc33a2e3acbac915b72caa9a61340c4103e4",
+                "reference": "fbc5dc33a2e3acbac915b72caa9a61340c4103e4",
                 "shasum": ""
             },
             "require": {
@@ -762,7 +762,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/8.8.0"
+                "source": "https://github.com/guzzle/guzzle/tree/8.8.1"
             },
             "funding": [
                 {
@@ -778,8 +778,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:26:41+00:00",
-            "published-time": "2026-12-15T23:27:11+00:00"
+            "time": "2026-12-17T00:46:46+00:00",
+            "published-time": "2026-12-17T00:48:01+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -868,16 +868,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "3.6.2",
+            "version": "3.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "508025c8526a1b38b6a00e2323e574aeab168e48"
+                "reference": "97cc897a292daba6e5d89d864d9012edb8d2d2f4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/508025c8526a1b38b6a00e2323e574aeab168e48",
-                "reference": "508025c8526a1b38b6a00e2323e574aeab168e48",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/97cc897a292daba6e5d89d864d9012edb8d2d2f4",
+                "reference": "97cc897a292daba6e5d89d864d9012edb8d2d2f4",
                 "shasum": ""
             },
             "require": {
@@ -969,7 +969,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/3.6.2"
+                "source": "https://github.com/guzzle/psr7/tree/3.7.0"
             },
             "funding": [
                 {
@@ -985,8 +985,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:17:36+00:00",
-            "published-time": "2026-12-15T23:18:28+00:00"
+            "time": "2026-12-17T02:59:12+00:00",
+            "published-time": "2026-12-17T02:59:37+00:00"
         },
         {
             "name": "guzzlehttp/uri-template",
@@ -1562,16 +1562,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.13",
+            "version": "2.10.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "3c3d4c57b257654f0d582cc06585717b8bd1dd99"
+                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/3c3d4c57b257654f0d582cc06585717b8bd1dd99",
-                "reference": "3c3d4c57b257654f0d582cc06585717b8bd1dd99",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
                 "shasum": ""
             },
             "require": {
@@ -1661,8 +1661,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-16T03:04:03+00:00",
-            "published-time": "2026-12-16T03:08:07+00:00"
+            "time": "2026-12-18T04:09:16+00:00",
+            "published-time": "2026-12-18T04:16:28+00:00"
         },
         {
             "name": "league/config",
@@ -2594,16 +2594,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.15.2",
+            "version": "3.16.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "43b160763c066ffa86450b215fde6253e5c866b1"
+                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/43b160763c066ffa86450b215fde6253e5c866b1",
-                "reference": "43b160763c066ffa86450b215fde6253e5c866b1",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
+                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
                 "shasum": ""
             },
             "require": {
@@ -2690,14 +2690,10 @@
                 {
                     "url": "https://opencollective.com/Carbon#sponsor",
                     "type": "opencollective"
-                },
-                {
-                    "url": "https://tidelift.com/subscription/pkg/packagist-nesbot-carbon?utm_source=packagist-nesbot-carbon&utm_medium=referral&utm_campaign=readme",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-12-02T10:25:43+00:00",
-            "published-time": "2026-12-02T10:36:48+00:00"
+            "time": "2026-12-17T21:43:21+00:00",
+            "published-time": "2026-12-17T21:57:37+00:00"
         },
         {
             "name": "nette/schema",
@@ -3152,16 +3148,16 @@
         },
         {
             "name": "nutgram/nutgram",
-            "version": "5.0.6",
+            "version": "5.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nutgram/nutgram.git",
-                "reference": "ddf9377664a63ece0bfc26c1a0902d035b4899f2"
+                "reference": "0e52d1a428a6598019cd7c36592011431486456c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nutgram/nutgram/zipball/ddf9377664a63ece0bfc26c1a0902d035b4899f2",
-                "reference": "ddf9377664a63ece0bfc26c1a0902d035b4899f2",
+                "url": "https://api.github.com/repos/nutgram/nutgram/zipball/0e52d1a428a6598019cd7c36592011431486456c",
+                "reference": "0e52d1a428a6598019cd7c36592011431486456c",
                 "shasum": ""
             },
             "require": {
@@ -3228,7 +3224,7 @@
             ],
             "support": {
                 "issues": "https://github.com/nutgram/nutgram/issues",
-                "source": "https://github.com/nutgram/nutgram/tree/5.0.6"
+                "source": "https://github.com/nutgram/nutgram/tree/5.0.7"
             },
             "funding": [
                 {
@@ -3240,8 +3236,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-08T20:41:46+00:00",
-            "published-time": "2026-12-11T08:33:27+00:00"
+            "time": "2026-12-16T19:13:04+00:00",
+            "published-time": "2026-12-16T22:40:26+00:00"
         },
         {
             "name": "nyholm/psr7",
@@ -3563,16 +3559,16 @@
         },
         {
             "name": "predis/predis",
-            "version": "v3.8.1",
+            "version": "v3.8.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/predis/predis.git",
-                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339"
+                "reference": "8ff5e849413ea5891fe64582dcb070467adfb748"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
-                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
+                "url": "https://api.github.com/repos/predis/predis/zipball/8ff5e849413ea5891fe64582dcb070467adfb748",
+                "reference": "8ff5e849413ea5891fe64582dcb070467adfb748",
                 "shasum": ""
             },
             "require": {
@@ -3614,7 +3610,7 @@
             ],
             "support": {
                 "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v3.8.1"
+                "source": "https://github.com/predis/predis/tree/v3.8.2"
             },
             "funding": [
                 {
@@ -3622,8 +3618,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T01:38:08+00:00",
-            "published-time": "2026-12-14T01:38:48+00:00"
+            "time": "2026-12-18T20:46:59+00:00",
+            "published-time": "2026-12-18T20:52:01+00:00"
         },
         {
             "name": "psr/clock",
@@ -4282,16 +4278,16 @@
         },
         {
             "name": "riverline/multipart-parser",
-            "version": "2.3.0",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Riverline/multipart-parser.git",
-                "reference": "abec534bc0b17e5a5462f0705e2e331458405595"
+                "reference": "d8f75cf068697884a1781cf8b60e68136e16cce5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Riverline/multipart-parser/zipball/abec534bc0b17e5a5462f0705e2e331458405595",
-                "reference": "abec534bc0b17e5a5462f0705e2e331458405595",
+                "url": "https://api.github.com/repos/Riverline/multipart-parser/zipball/d8f75cf068697884a1781cf8b60e68136e16cce5",
+                "reference": "d8f75cf068697884a1781cf8b60e68136e16cce5",
                 "shasum": ""
             },
             "require": {
@@ -4332,10 +4328,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Riverline/multipart-parser/issues",
-                "source": "https://github.com/Riverline/multipart-parser/tree/2.3.0"
+                "source": "https://github.com/Riverline/multipart-parser/tree/2.4.0"
             },
-            "time": "2026-11-05T15:12:49+00:00",
-            "published-time": "2026-11-05T15:16:23+00:00"
+            "time": "2026-12-18T09:53:17+00:00",
+            "published-time": "2026-12-18T09:53:43+00:00"
         },
         {
             "name": "sentry/sentry",
@@ -4587,16 +4583,16 @@
         },
         {
             "name": "spatie/laravel-collection-macros",
-            "version": "8.1.0",
+            "version": "8.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-collection-macros.git",
-                "reference": "ba743041d78291fb3012f8f8afe5db44843b3a19"
+                "reference": "a986b3db33c229c58ba97a1bd1bf368677c8a179"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-collection-macros/zipball/ba743041d78291fb3012f8f8afe5db44843b3a19",
-                "reference": "ba743041d78291fb3012f8f8afe5db44843b3a19",
+                "url": "https://api.github.com/repos/spatie/laravel-collection-macros/zipball/a986b3db33c229c58ba97a1bd1bf368677c8a179",
+                "reference": "a986b3db33c229c58ba97a1bd1bf368677c8a179",
                 "shasum": ""
             },
             "require": {
@@ -4652,7 +4648,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/laravel-collection-macros/tree/8.1.0"
+                "source": "https://github.com/spatie/laravel-collection-macros/tree/8.1.1"
             },
             "funding": [
                 {
@@ -4660,21 +4656,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-20T20:46:11+00:00",
-            "published-time": "2026-02-20T20:46:19+00:00"
+            "time": "2026-12-17T12:07:52+00:00",
+            "published-time": "2026-12-17T12:08:58+00:00"
         },
         {
             "name": "spatie/simple-excel",
-            "version": "3.11.4",
+            "version": "3.11.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/simple-excel.git",
-                "reference": "48364303a541758bdc8063c4e79c339a3279d12a"
+                "reference": "d333d78e0a76df66fae9b7633e74df8ada6c0c46"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/simple-excel/zipball/48364303a541758bdc8063c4e79c339a3279d12a",
-                "reference": "48364303a541758bdc8063c4e79c339a3279d12a",
+                "url": "https://api.github.com/repos/spatie/simple-excel/zipball/d333d78e0a76df66fae9b7633e74df8ada6c0c46",
+                "reference": "d333d78e0a76df66fae9b7633e74df8ada6c0c46",
                 "shasum": ""
             },
             "require": {
@@ -4713,7 +4709,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/simple-excel/tree/3.11.4"
+                "source": "https://github.com/spatie/simple-excel/tree/3.11.5"
             },
             "funding": [
                 {
@@ -4721,8 +4717,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-15T14:32:10+00:00",
-            "published-time": "2026-12-15T14:32:32+00:00"
+            "time": "2026-12-18T09:52:34+00:00",
+            "published-time": "2026-12-18T09:52:54+00:00"
         },
         {
             "name": "symfony/clock",
@@ -8117,16 +8113,16 @@
         },
         {
             "name": "laravel/boost",
-            "version": "v2.11.1",
+            "version": "v2.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/boost.git",
-                "reference": "2491c9258645fe0fa12bfafeb1e90d40b96341b9"
+                "reference": "df11f33496bb31fb6b452eb78550941c9208a3fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/boost/zipball/2491c9258645fe0fa12bfafeb1e90d40b96341b9",
-                "reference": "2491c9258645fe0fa12bfafeb1e90d40b96341b9",
+                "url": "https://api.github.com/repos/laravel/boost/zipball/df11f33496bb31fb6b452eb78550941c9208a3fc",
+                "reference": "df11f33496bb31fb6b452eb78550941c9208a3fc",
                 "shasum": ""
             },
             "require": {
@@ -8181,8 +8177,8 @@
                 "issues": "https://github.com/laravel/boost/issues",
                 "source": "https://github.com/laravel/boost"
             },
-            "time": "2026-12-01T13:49:22+00:00",
-            "published-time": "2026-12-01T14:01:13+00:00"
+            "time": "2026-12-18T07:46:33+00:00",
+            "published-time": "2026-12-18T07:47:41+00:00"
         },
         {
             "name": "laravel/mcp",
@@ -8507,16 +8503,16 @@
         },
         {
             "name": "orchestra/sidekick",
-            "version": "v1.2.23",
+            "version": "v1.2.24",
             "source": {
                 "type": "git",
                 "url": "https://github.com/orchestral/sidekick.git",
-                "reference": "cbdfe583afc069be2ca6790489e9dda007d14d00"
+                "reference": "0966b41575bb37dcf56ef2e41a83d9c73d7461a7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orchestral/sidekick/zipball/cbdfe583afc069be2ca6790489e9dda007d14d00",
-                "reference": "cbdfe583afc069be2ca6790489e9dda007d14d00",
+                "url": "https://api.github.com/repos/orchestral/sidekick/zipball/0966b41575bb37dcf56ef2e41a83d9c73d7461a7",
+                "reference": "0966b41575bb37dcf56ef2e41a83d9c73d7461a7",
                 "shasum": ""
             },
             "require": {
@@ -8560,10 +8556,10 @@
             "description": "Packages Toolkit Utilities and Helpers for Laravel",
             "support": {
                 "issues": "https://github.com/orchestral/sidekick/issues",
-                "source": "https://github.com/orchestral/sidekick/tree/v1.2.23"
+                "source": "https://github.com/orchestral/sidekick/tree/v1.2.24"
             },
-            "time": "2026-09-29T13:27:26+00:00",
-            "published-time": "2026-09-29T13:36:25+00:00"
+            "time": "2026-12-17T07:13:39+00:00",
+            "published-time": "2026-12-17T07:14:49+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -9361,24 +9357,24 @@
         },
         {
             "name": "sebastian/diff",
-            "version": "7.0.1",
+            "version": "7.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/diff.git",
-                "reference": "cd4cabe39f8a4e8ee6818ba99f10a05561ea4ad6"
+                "reference": "2897a16cdd5695154e21d0d7dc7d39d2b153e094"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/diff/zipball/cd4cabe39f8a4e8ee6818ba99f10a05561ea4ad6",
-                "reference": "cd4cabe39f8a4e8ee6818ba99f10a05561ea4ad6",
+                "url": "https://api.github.com/repos/sebastianbergmann/diff/zipball/2897a16cdd5695154e21d0d7dc7d39d2b153e094",
+                "reference": "2897a16cdd5695154e21d0d7dc7d39d2b153e094",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.3"
             },
             "require-dev": {
-                "phpunit/phpunit": "^12.5.33",
-                "symfony/process": "^7.4.17"
+                "phpunit/phpunit": "^12.5.50",
+                "symfony/process": "^7.4.27"
             },
             "type": "library",
             "extra": {
@@ -9416,7 +9412,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/diff/issues",
                 "security": "https://github.com/sebastianbergmann/diff/security/policy",
-                "source": "https://github.com/sebastianbergmann/diff/tree/7.0.1"
+                "source": "https://github.com/sebastianbergmann/diff/tree/7.0.2"
             },
             "funding": [
                 {
@@ -9430,14 +9426,10 @@
                 {
                     "url": "https://thanks.dev/u/gh/sebastianbergmann",
                     "type": "thanks_dev"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/sebastian/diff",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-08-25T15:35:54+00:00",
-            "published-time": "2026-08-25T15:37:16+00:00"
+            "time": "2026-12-20T10:14:51+00:00",
+            "published-time": "2026-12-20T10:15:53+00:00"
         },
         {
             "name": "sebastian/environment",

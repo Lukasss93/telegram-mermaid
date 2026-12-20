@@ -8,12 +8,14 @@ use App\Telegram\Commands\PrivacyCommand;
 use App\Telegram\Commands\StartCommand;
 use App\Telegram\Commands\StatsCommand;
 use App\Telegram\Conversations\FeedbackConversation;
+use App\Telegram\Conversations\SettingsConversation;
 use App\Telegram\Handlers\ExceptionHandler;
 use App\Telegram\Handlers\InlineQueryHandler;
 use App\Telegram\Handlers\MessageTextHandler;
 use App\Telegram\Handlers\UpdateChatStatusHandler;
 use App\Telegram\Middleware\CheckMaintenance;
 use App\Telegram\Middleware\CollectChat;
+use App\Telegram\Middleware\SetLocale;
 use SergiX44\Nutgram\Nutgram;
 
 /*
@@ -23,6 +25,7 @@ use SergiX44\Nutgram\Nutgram;
 */
 
 $bot->middleware(CollectChat::class);
+$bot->middleware(SetLocale::class);
 $bot->middleware(CheckMaintenance::class);
 
 /*
@@ -36,6 +39,7 @@ $bot->onCommand('help', StartCommand::class)->description('Help message');
 $bot->onCommand('about', AboutCommand::class)->description('About the bot');
 $bot->onCommand('privacy', PrivacyCommand::class)->description('Privacy Policy');
 $bot->onCommand('stats', StatsCommand::class)->description('Show bot statistics');
+$bot->onCommand('settings', SettingsConversation::class)->description('Change the bot settings');
 
 $bot->group(function (Nutgram $bot) {
     $bot->onCommand('donate', DonateCommand::class)->description('Make a donation');
