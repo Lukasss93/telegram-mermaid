@@ -30,7 +30,35 @@ class SettingsConversationTest extends TestCase
 
         $this->bot
             ->assertActiveConversation()
-            ->assertRaw(fn (RequestData $request) => str_contains($request->get('text'), '🇺🇸 English'));
+            ->assertRaw(fn (RequestData $request) => str_contains($request->get('text'), '🇺🇸 English')
+                && str_contains($request->get('text'), '5x'));
+    }
+
+    public function test_user_can_change_the_scale(): void
+    {
+        $this->bot->willStartConversation();
+        $this->bot->hearText('/settings')->reply();
+        $this->bot->hearCallbackQueryData('scales')->reply();
+
+        $this->bot->hearCallbackQueryData('10')->reply();
+
+        $this->assertSame(10, Setting::find($this->bot->userId())->scale);
+        $this->bot
+            ->assertActiveConversation()
+            ->assertReply('editMessageText', index: 0)
+            ->assertRaw(fn (RequestData $request) => str_contains($request->get('text'), '10x'));
+    }
+
+    public function test_scale_outside_the_allowed_values_is_ignored(): void
+    {
+        $this->bot->willStartConversation();
+        $this->bot->hearText('/settings')->reply();
+        $this->bot->hearCallbackQueryData('scales')->reply();
+
+        $this->bot->hearCallbackQueryData('3')->reply();
+
+        $this->assertSame(5, Setting::find($this->bot->userId())->scale);
+        $this->bot->assertActiveConversation();
     }
 
     public function test_user_can_change_the_language(): void

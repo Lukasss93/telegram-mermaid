@@ -5,6 +5,7 @@ namespace App\Telegram\Handlers;
 use App\Actions\DrawDiagram;
 use App\Exceptions\EmptyTextException;
 use App\Exceptions\TooLongTextException;
+use App\Models\Chat;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use SergiX44\Nutgram\Nutgram;
@@ -32,7 +33,7 @@ class InlineQueryHandler
                 ]));
             }
 
-            $diagram = DrawDiagram::run($text);
+            $diagram = DrawDiagram::run($text, $bot->get(Chat::class)->settings->scale);
 
             //build result photo
             $resultPhoto = new InlineQueryResultPhoto(

@@ -13,18 +13,18 @@ class DrawDiagram
 {
     use AsAction;
 
-    public function handle(string $text): RenderedDiagram
+    public function handle(string $text, int $scale): RenderedDiagram
     {
-        $hash = md5($text);
+        $hash = md5(sprintf('%d:%s', $scale, $text));
 
         return Cache::remember(
             key: sprintf('diagram:%s', $hash),
             ttl: minutes(60),
-            callback: function () use ($hash, $text) {
+            callback: function () use ($hash, $text, $scale) {
                 $bytes = new Merman()->renderPng(
                     source: $text,
                     options: Options::make()
-                        ->scale(5)
+                        ->scale($scale)
                         ->mermaidTheme('default')
                         //->theme('blueprint')
                 );

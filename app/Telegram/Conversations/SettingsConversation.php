@@ -29,11 +29,13 @@ class SettingsConversation extends InlineMenu
             ->clearButtons()
             ->menuText(message('settings.main', [
                 'language' => Languages::tryFrom($settings->locale)?->label() ?? $settings->locale,
+                'scale' => $settings->scale,
             ]), [
                 'parse_mode' => ParseMode::HTML,
             ])
             ->addButtonRow(
                 new InlineKeyboardButton('🌐 '.trans('settings.language'), callback_data: 'languages@showLanguages'),
+                new InlineKeyboardButton('🔍 '.trans('settings.scale'), callback_data: 'scales@showScales'),
             )
             ->addButtonRow(
                 new InlineKeyboardButton('❌ '.trans('common.close'), callback_data: 'close@end'),
@@ -76,6 +78,41 @@ class SettingsConversation extends InlineMenu
         App::setLocale($language->value);
 
         stats('settings.language', 'settings', ['locale' => $language->value]);
+
+        $this->showMain($bot);
+    }
+
+    protected function showScales(Nutgram $bot): void
+    {
+        $current = $this->settings($bot)->scale;
+
+        $buttons = collect(config('mermaid.scales'))
+            ->map(fn (int $scale) => new InlineKeyboardButton(
+                text: ($scale === $current ? '✅ ' : '')."{$scale}x",
+                callback_data: "{$scale}@setScale",
+            ));
+
+        $this
+            ->clearButtons()
+            ->menuText(trans('settings.choose_scale'))
+            ->addButtonRow(...$buttons)
+            ->addButtonRow($this->backButton())
+            ->showMenu();
+    }
+
+    protected function setScale(Nutgram $bot, string $value): void
+    {
+        $scale = (int) $value;
+
+        if (! in_array($scale, config('mermaid.scales'), true)) {
+            $this->showScales($bot);
+
+            return;
+        }
+
+        $this->settings($bot)->update(['scale' => $scale]);
+
+        stats('settings.scale', 'settings', ['scale' => $scale]);
 
         $this->showMain($bot);
     }

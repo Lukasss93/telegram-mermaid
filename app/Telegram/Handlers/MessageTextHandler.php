@@ -3,6 +3,7 @@
 namespace App\Telegram\Handlers;
 
 use App\Actions\DrawDiagram;
+use App\Models\Chat;
 use SergiX44\Nutgram\Nutgram;
 use SergiX44\Nutgram\Telegram\Properties\ChatAction;
 use SergiX44\Nutgram\Telegram\Properties\ChatType;
@@ -38,7 +39,7 @@ class MessageTextHandler
             $bot->sendChatAction(ChatAction::UPLOAD_PHOTO);
 
             $bot->sendPhoto(
-                photo: DrawDiagram::run($text)->toInputFile(),
+                photo: DrawDiagram::run($text, $bot->get(Chat::class)->settings->scale)->toInputFile(),
                 reply_to_message_id: $inputMessage?->message_id,
                 allow_sending_without_reply: true,
             );
