@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum Languages: string
+enum Language: string
 {
     case Arabic = 'ar';
     case BrazilPortuguese = 'pt_BR';

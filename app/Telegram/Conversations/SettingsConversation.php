@@ -2,7 +2,7 @@
 
 namespace App\Telegram\Conversations;
 
-use App\Enums\Languages;
+use App\Enums\Language;
 use App\Models\Chat;
 use App\Models\Setting;
 use Illuminate\Support\Collection;
@@ -28,7 +28,7 @@ class SettingsConversation extends InlineMenu
         $this
             ->clearButtons()
             ->menuText(message('settings.main', [
-                'language' => Languages::tryFrom($settings->locale)?->label() ?? $settings->locale,
+                'language' => Language::tryFrom($settings->locale)?->label() ?? $settings->locale,
                 'scale' => $settings->scale,
             ]), [
                 'parse_mode' => ParseMode::HTML,
@@ -51,8 +51,8 @@ class SettingsConversation extends InlineMenu
             ->clearButtons()
             ->menuText(trans('settings.choose_language'));
 
-        collect(Languages::cases())
-            ->map(fn (Languages $language) => new InlineKeyboardButton(
+        collect(Language::cases())
+            ->map(fn (Language $language) => new InlineKeyboardButton(
                 text: ($language->value === $current ? '✅ ' : '').$language->label(),
                 callback_data: "{$language->value}@setLanguage",
             ))
@@ -66,7 +66,7 @@ class SettingsConversation extends InlineMenu
 
     protected function setLanguage(Nutgram $bot, string $value): void
     {
-        $language = Languages::tryFrom($value);
+        $language = Language::tryFrom($value);
 
         if ($language === null) {
             $this->showLanguages($bot);
