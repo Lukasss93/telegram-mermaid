@@ -22,6 +22,14 @@
 - Apache / nginx
 - SSL support
 - PHP ≥ 8.6 + FFI
+  ```bash
+  # to enable FFI:
+  nano /etc/php/8.6/fpm/conf.d/99-ffi.ini
+  # ffi.enable=true
+  # zend.max_allowed_stack_size=-1
+  systemctl restart php8.6-fpm
+  php-fpm8.6 -i | grep ffi.enable
+  ```
 - MariaDB ≥ 10.3, PostgreSQL ≥ 10, or SQLite ≥ 3.26 with the JSON1 extension
 - Crontab (to update cached statistics)
 - GIT
