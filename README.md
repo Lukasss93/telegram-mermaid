@@ -1,4 +1,4 @@
-<img src="./.assets/cover.png" alt="logo"/>
+<img src="./.assets/header.png" alt="logo"/>
 
 # Telegram Bot: Mermaid Generator
 
@@ -26,7 +26,7 @@
 - GIT
 
 ## 🗃️ Flow chart
-![flow](.assets/flow/flow.png)
+![flow](.assets/flow.png)
 
 ## 🚀 First deploy
 
