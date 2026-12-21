@@ -34,9 +34,5 @@ composer.phar
 .env.backup
 .env.production
 
-# PROJECT
-.assets/flow/*.bak*
-
-# LOCALIZATION (generated from lang/localization.csv by larex:export)
-/lang/*/
-/lang/*.php
+# Laravel Larex
+/lang/**/*.php
