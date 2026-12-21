@@ -13,14 +13,15 @@
 ## 🛠 Built with
 
 - Programming language: PHP 8.6
-- Language framework: [Laravel 13](https://github.com/laravel/laravel)
+- Language framework: [Laravel](https://github.com/laravel/laravel)
 - Bot framework: [Nutgram](https://github.com/SergiX44/Nutgram)
+- Mermaid engine: [Merman](https://github.com/Latias94/merman) via [merman-php](https://github.com/Lukasss93/merman-php)
 
 ## 🛡 Requirements
 
 - Apache / nginx
 - SSL support
-- PHP ≥ 8.6
+- PHP ≥ 8.6 + FFI
 - MariaDB ≥ 10.3, PostgreSQL ≥ 10, or SQLite ≥ 3.26 with the JSON1 extension
 - Crontab (to update cached statistics)
 - GIT
@@ -37,11 +38,12 @@
 4. Edit the `.env` file with your preferences
 5. `wget https://getcomposer.org/download/latest-2.x/composer.phar`
 6. `php composer.phar install`
-7. `sudo chmod -R 775 bootstrap/`
-8. `sudo chmod -R 775 storage/`
-9. `php artisan migrate`
-10. `php artisan nutgram:register-commands`
-11. `php artisan nutgram:hook:set https://<domain>.<tls>/hook`
+7. `./vendor/bin/merman-install`
+8. `sudo chmod -R 775 bootstrap/`
+9. `sudo chmod -R 775 storage/`
+10. `php artisan migrate`
+11. `php artisan nutgram:register-commands`
+12. `php artisan nutgram:hook:set https://<domain>.<tls>/hook`
 
 ## 🌠 Continuous deployment
 This project will be updated in production at every pushed tag to master branch.<br>
