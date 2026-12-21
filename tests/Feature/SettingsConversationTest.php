@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\Theme;
 use App\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use SergiX44\Nutgram\Nutgram;
@@ -31,7 +32,8 @@ class SettingsConversationTest extends TestCase
         $this->bot
             ->assertActiveConversation()
             ->assertRaw(fn (RequestData $request) => str_contains($request->get('text'), '🇺🇸 English')
-                && str_contains($request->get('text'), '5x'));
+                && str_contains($request->get('text'), '5x')
+                && str_contains($request->get('text'), 'Mermaid · Default'));
     }
 
     public function test_user_can_change_the_scale(): void
@@ -59,6 +61,40 @@ class SettingsConversationTest extends TestCase
 
         $this->assertSame(5, Setting::find($this->bot->userId())->scale);
         $this->bot->assertActiveConversation();
+    }
+
+    public function test_user_can_change_the_theme(): void
+    {
+        $this->bot->willStartConversation();
+        $this->bot->hearText('/settings')->reply();
+        $this->bot->hearCallbackQueryData('themes')->reply();
+        $this->bot->hearCallbackQueryData('merman')->reply();
+
+        $this->bot->hearCallbackQueryData('merman:tokyo:dark')->reply();
+
+        $this->assertSame(Theme::MermanTokyoDark, Setting::find($this->bot->userId())->theme);
+        $this->bot
+            ->assertActiveConversation()
+            ->assertRaw(fn (RequestData $request) => str_contains($request->get('text'), 'Merman · 🌙 Tokyo'));
+    }
+
+    public function test_theme_family_lists_only_its_themes(): void
+    {
+        $this->bot->willStartConversation();
+        $this->bot->hearText('/settings')->reply();
+        $this->bot->hearCallbackQueryData('themes')->reply();
+
+        $this->bot->hearCallbackQueryData('mermaid')->reply();
+
+        $this->bot->assertRaw(function (RequestData $request) {
+            $buttons = collect($request->get('reply_markup')['inline_keyboard'])
+                ->flatten(1)
+                ->pluck('callback_data');
+
+            return $buttons->contains('mermaid:neo-dark')
+                && $buttons->doesntContain('merman:tokyo:dark')
+                && $buttons->contains('themes');
+        });
     }
 
     public function test_user_can_change_the_language(): void

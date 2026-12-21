@@ -2,6 +2,7 @@
 
 namespace App\Actions;
 
+use App\Enums\Theme;
 use App\ValueObjects\RenderedDiagram;
 use Illuminate\Support\Facades\Cache;
 use Lorisleiva\Actions\Concerns\AsAction;
@@ -13,21 +14,21 @@ class DrawDiagram
 {
     use AsAction;
 
-    public function handle(string $text, int $scale): RenderedDiagram
+    public function handle(string $text, int $scale, Theme $theme): RenderedDiagram
     {
-        $hash = md5(sprintf('%d:%s', $scale, $text));
+        $hash = md5(sprintf('%d:%s:%s', $scale, $theme->value, $text));
 
         return Cache::remember(
             key: sprintf('diagram:%s', $hash),
             ttl: minutes(60),
-            callback: function () use ($hash, $text, $scale) {
-                $bytes = new Merman()->renderPng(
-                    source: $text,
-                    options: Options::make()
-                        ->scale($scale)
-                        ->mermaidTheme('default')
-                        //->theme('blueprint')
-                );
+            callback: function () use ($hash, $text, $scale, $theme) {
+                $options = Options::make()->scale($scale);
+
+                $options = $theme->isMermaid()
+                    ? $options->mermaidTheme($theme->theme())
+                    : $options->theme($theme->theme(), $theme->appearance());
+
+                $bytes = new Merman()->renderPng(source: $text, options: $options);
 
                 return new RenderedDiagram($hash, $text, $bytes);
             }

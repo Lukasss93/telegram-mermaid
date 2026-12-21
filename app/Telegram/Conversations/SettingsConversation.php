@@ -3,6 +3,7 @@
 namespace App\Telegram\Conversations;
 
 use App\Enums\Language;
+use App\Enums\Theme;
 use App\Models\Chat;
 use App\Models\Setting;
 use Illuminate\Support\Collection;
@@ -30,12 +31,16 @@ class SettingsConversation extends InlineMenu
             ->menuText(message('settings.main', [
                 'language' => Language::tryFrom($settings->locale)?->label() ?? $settings->locale,
                 'scale' => $settings->scale,
+                'theme' => $settings->theme,
             ]), [
                 'parse_mode' => ParseMode::HTML,
             ])
             ->addButtonRow(
                 new InlineKeyboardButton('🌐 '.trans('settings.language'), callback_data: 'languages@showLanguages'),
                 new InlineKeyboardButton('🔍 '.trans('settings.scale'), callback_data: 'scales@showScales'),
+            )
+            ->addButtonRow(
+                new InlineKeyboardButton('🎨 '.trans('settings.theme'), callback_data: 'themes@showThemes'),
             )
             ->addButtonRow(
                 new InlineKeyboardButton('❌ '.trans('common.close'), callback_data: 'close@end'),
@@ -117,9 +122,61 @@ class SettingsConversation extends InlineMenu
         $this->showMain($bot);
     }
 
-    private function backButton(): InlineKeyboardButton
+    protected function showThemes(Nutgram $bot): void
     {
-        return new InlineKeyboardButton('🔙 '.trans('settings.back'), callback_data: 'back@showMain');
+        $this
+            ->clearButtons()
+            ->menuText(trans('settings.choose_theme_family'))
+            ->addButtonRow(
+                new InlineKeyboardButton('Mermaid', callback_data: 'mermaid@showThemeFamily'),
+                new InlineKeyboardButton('Merman', callback_data: 'merman@showThemeFamily'),
+            )
+            ->addButtonRow($this->backButton())
+            ->showMenu();
+    }
+
+    protected function showThemeFamily(Nutgram $bot, string $family): void
+    {
+        $current = $this->settings($bot)->theme;
+
+        $this
+            ->clearButtons()
+            ->menuText(trans('settings.choose_theme'));
+
+        collect(Theme::cases())
+            ->filter(fn (Theme $theme) => $theme->family() === $family)
+            ->map(fn (Theme $theme) => new InlineKeyboardButton(
+                text: ($theme === $current ? '✅ ' : '').$theme->label(),
+                callback_data: "{$theme->value}@setTheme",
+            ))
+            ->chunk(2)
+            ->each(fn (Collection $row) => $this->addButtonRow(...$row->values()));
+
+        $this
+            ->addButtonRow($this->backButton('themes@showThemes'))
+            ->showMenu();
+    }
+
+    protected function setTheme(Nutgram $bot, string $value): void
+    {
+        $theme = Theme::tryFrom($value);
+
+        if ($theme === null) {
+            $this->showThemes($bot);
+
+            return;
+        }
+
+        $this->settings($bot)->update(['theme' => $theme]);
+
+        stats('settings.theme', 'settings', ['theme' => $theme->value]);
+
+        $this->showMain($bot);
+    }
+
+    private function backButton(string $callbackData = 'back@showMain'): InlineKeyboardButton
+    {
+        return new InlineKeyboardButton('🔙 '.trans('settings.back'), callback_data: $callbackData);
     }
 
     /**

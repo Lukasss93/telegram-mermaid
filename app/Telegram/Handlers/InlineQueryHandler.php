@@ -33,7 +33,8 @@ class InlineQueryHandler
                 ]));
             }
 
-            $diagram = DrawDiagram::run($text, $bot->get(Chat::class)->settings->scale);
+            $settings = $bot->get(Chat::class)->settings;
+            $diagram = DrawDiagram::run($text, $settings->scale, $settings->theme);
 
             //build result photo
             $resultPhoto = new InlineQueryResultPhoto(

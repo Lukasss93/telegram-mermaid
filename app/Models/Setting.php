@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Theme;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +15,7 @@ class Setting extends Model
     protected function casts(): array
     {
         return [
+            'theme' => Theme::class,
             'scale' => 'integer',
         ];
     }
